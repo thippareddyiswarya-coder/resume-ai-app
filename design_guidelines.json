@@ -1,0 +1,122 @@
+{
+  "theme_and_archetype": {
+    "domain": "Enterprise SaaS / AI Tools",
+    "theme": "LIGHT",
+    "archetype": "4 (Swiss & High-Contrast)",
+    "rationale": "An ATS scanner and interview prep platform needs to convey authority, clarity, and truth. The objective, rigid, and functional aesthetic of the Swiss Brutalist style avoids the generic 'AI-slop' look while emphasizing data (scores, parsing results) over decoration.",
+    "emotional_tone": "Objective, precise, and authoritative. It feels like a high-end engineering tool or a pristine lab dissecting career data."
+  },
+  "typography": {
+    "strategy": "Swiss Brutalist (Tech/Art) - High contrast between bold structural headings and sterile monospace numbers.",
+    "fonts": {
+      "headings": {
+        "family": "Cabinet Grotesk",
+        "weights": ["800", "900"],
+        "usage": "H1-H3, massive section dividers.",
+        "classes": "font-sans font-black tracking-tight"
+      },
+      "body": {
+        "family": "IBM Plex Sans",
+        "weights": ["400", "500"],
+        "usage": "General body copy, paragraphs.",
+        "classes": "font-sans leading-relaxed"
+      },
+      "monospace": {
+        "family": "IBM Plex Mono",
+        "weights": ["400", "600"],
+        "usage": "ATS scores, code blocks, parsed resume text, metadata.",
+        "classes": "font-mono text-sm tracking-tight"
+      }
+    },
+    "hierarchy_rules": {
+      "H1": "text-5xl lg:text-6xl uppercase tracking-tighter",
+      "H2": "text-3xl lg:text-4xl tracking-tight",
+      "Overlines": "text-xs uppercase tracking-[0.2em] font-mono",
+      "Scores": "text-6xl md:text-8xl font-mono tracking-tighter"
+    }
+  },
+  "color_system": {
+    "strategy": "Color is Function Only. 95% monochrome. Color exists only to guide action or indicate status.",
+    "palette": {
+      "background_primary": "#FAFAFA",
+      "background_secondary": "#F4F4F5",
+      "surface": "#FFFFFF",
+      "text_primary": "#09090B",
+      "text_secondary": "#52525B",
+      "border": "#E4E4E7",
+      "border_brutalist": "#000000",
+      "accent_red": "#E63946", 
+      "accent_blue": "#0055FF",
+      "accent_green": "#059669"
+    },
+    "rules": {
+      "gradients": "FORBIDDEN. No generic purple or teal gradients.",
+      "shadows": "Replace soft shadows with solid 1px or 2px black borders and sharp offset shadows (e.g., `shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]`) for key interactive elements."
+    }
+  },
+  "spacing_and_layout": {
+    "grid_strategy": "The 'Control Room' Grid for dashboards; The 'Swiss' Grid for marketing.",
+    "rules": {
+      "marketing_spacing": "py-24 md:py-32 for sections. Container padding p-8.",
+      "dashboard_spacing": "gap-0. Widgets are locked into a mathematical grid with 1px black or gray borders.",
+      "borders": "Expose the skeleton. Use `border-collapse` style layout. Items have `border-r border-b border-zinc-300`."
+    }
+  },
+  "surface_and_micro_themes": {
+    "global": "Grid Borders (The 'Technical' Look). Containers must have visible borders.",
+    "cards": "Flat background, 1px solid border (`border-zinc-300`), sharp corners (`rounded-none`). NO neumorphism.",
+    "buttons": "Brutalist block buttons. Solid black background, white text, no radius, `hover:-translate-y-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all`.",
+    "inputs": "Shadcn defaults but override `rounded-md` to `rounded-none`. Focus state: `focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-0`."
+  },
+  "components_and_interactions": {
+    "libraries": {
+      "icons": "@phosphor-icons/react (Dense dashboard/developer tool look)",
+      "charts": "recharts (for ATS score visualization and dashboard analytics)",
+      "ui": "shadcn/ui (heavily customized for sharp edges)"
+    },
+    "component_rules": {
+      "resume_upload": "Massive drag-and-drop zone using a dashed black border, monospace text, and a highly visible upload button.",
+      "ats_score": "Do not use standard gauges. Use large typographic numbers in `IBM Plex Mono` with raw progress bars.",
+      "job_description_match": "Side-by-side exact grid. Red highlights for missing skills, green for matched.",
+      "mock_interview": "Distraction-free mode. Black background, white text. Camera feed gets a 1px white border.",
+      "coding_test": "Monaco editor or similar, dark theme embedded in the light UI for high contrast."
+    },
+    "testing": "All interactive elements (buttons, inputs, tabs, dropdowns) MUST include `data-testid` attributes (e.g., `data-testid=\"upload-resume-btn\"`)."
+  },
+  "media": {
+    "strategy": "Raw, black-and-white, architecture or high-contrast office settings. No generic 'AI glowing brain' graphics.",
+    "image_urls": {
+      "hero_background": {
+        "url": "https://images.pexels.com/photos/10257439/pexels-photo-10257439.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Black and white abstract skyscraper glass facades. Use with absolute positioning, z-0, and a heavy white overlay (`bg-white/90` or `bg-zinc-50/90`) so text is legible.",
+        "category": "background"
+      },
+      "feature_abstract": {
+        "url": "https://images.unsplash.com/photo-1531972111231-7482a960e109?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBvZmZpY2UlMjBhcmNoaXRlY3R1cmUlMjBhYnN0cmFjdHxlbnwwfHx8fDE3ODI3MjQ0ODl8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Clear glass building interior. Use to break up text-heavy marketing sections.",
+        "category": "marketing_visual"
+      },
+      "testimonials": [
+        {
+          "url": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MDV8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMG9mZmljZXxlbnwwfHx8fDE3ODI3MjQ0Nzh8MA&ixlib=rb-4.1.0&q=85",
+          "description": "Professional woman in gray jacket. Use for mock user profiles or testimonials.",
+          "category": "avatar"
+        },
+        {
+          "url": "https://images.pexels.com/photos/37148308/pexels-photo-37148308.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "description": "Professional man in blue suit. Use for mock user profiles or testimonials.",
+          "category": "avatar"
+        }
+      ]
+    }
+  },
+  "instructions_to_main_agent": [
+    "Install `@phosphor-icons/react` for iconography.",
+    "Do not use `Inter` for headings. Use `Cabinet Grotesk` (or fallback to an aggressive system sans like `Arial Black` if web fonts fail) and `IBM Plex Mono` for code/scores.",
+    "Override all Shadcn components to have `rounded-none` or at most `rounded-sm`. Remove all soft drop shadows. Replace with sharp 1px borders.",
+    "Implement the 'Grid Borders' style on the dashboard. It should look like an exposed CSS grid.",
+    "Ensure the hero image uses the provided URL with an aggressive white/gray overlay to maintain the Archetype 4 contrast ratio.",
+    "Add `data-testid` to EVERY button, form input, and key actionable item.",
+    "Ensure all code files generated are in .js/.jsx, NOT .ts/.tsx as per the environment constraints."
+  ]
+}
